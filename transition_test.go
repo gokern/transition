@@ -79,7 +79,8 @@ func TestTerminal(t *testing.T) {
 	assert.True(t, table.Terminal(done))
 	assert.True(t, table.Terminal(failed), "an empty list is terminal too")
 	assert.False(t, table.Terminal(pending))
-	assert.False(t, table.Terminal("unknown"), "an undeclared state is not terminal")
+	assert.True(t, table.Terminal("unknown"), "an undeclared state is terminal: nothing leaves it")
+	assert.Nil(t, table.Next(failed), "an empty list yields nil")
 
 	for _, to := range []state{pending, running, done, failed} {
 		require.ErrorIs(t, table.Check(done, to), transition.ErrForbidden)

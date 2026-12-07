@@ -51,7 +51,7 @@ func (a *Account) Close() error {
   declared as a key, or a target listed twice. The table is static data, so
   this fails at package initialisation.
 - `Allows(from, to)`, `Next(from)` and `Terminal(state)` query the table. An
-  undeclared state allows nothing and is not terminal.
+  undeclared state allows nothing and is terminal.
 - `Check(from, to)` returns nil or an `*transition.Error[S]` with `From` and
   `To`. Every such error matches `transition.ErrForbidden`:
 

@@ -87,14 +87,18 @@ func (t Table[S]) Allows(from, to S) bool {
 // table lists them. The result is a copy; it is nil for a terminal or an
 // undeclared state.
 func (t Table[S]) Next(from S) []S {
-	return slices.Clone(t.edges[from])
+	targets := t.edges[from]
+	if len(targets) == 0 {
+		return nil
+	}
+
+	return slices.Clone(targets)
 }
 
-// Terminal reports whether a state is declared and has no outgoing move.
+// Terminal reports whether a state has no outgoing move. A state the table
+// does not declare is terminal too: nothing can leave it.
 func (t Table[S]) Terminal(state S) bool {
-	targets, ok := t.edges[state]
-
-	return ok && len(targets) == 0
+	return len(t.edges[state]) == 0
 }
 
 // Check returns nil when the table allows the move and otherwise an
